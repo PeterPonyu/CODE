@@ -1,0 +1,59 @@
+/* Only what this site needs on top of family.css. */
+
+/* ---- the drawing: three views of one path. The side view shares the height of the plane, the lower view its width. */
+.views{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:10px}
+.views>div{position:relative;min-width:0}
+.views canvas{display:block;width:100%;cursor:crosshair;touch-action:manipulation}
+.plane canvas{background:var(--plate);aspect-ratio:1.826}
+.side canvas{position:absolute;inset:0;height:100%;background:var(--paper)}
+.foot canvas{height:150px;background:var(--paper)}
+.views>div>p{font-size:.95rem;line-height:1.2}
+.plane>p{position:absolute;left:0;top:0;padding:8px 14px 8px 16px;background:var(--plate);pointer-events:none}
+.side>p{position:absolute;right:14px;top:12px;pointer-events:none}
+.foot>p{position:absolute;left:16px;bottom:12px;pointer-events:none}
+.mix{padding:0 4px 0 20px;display:flex;flex-direction:column;justify-content:center}
+.mix h2{font-size:1.2rem;letter-spacing:-.01em}
+.ends{display:flex;justify-content:space-between;margin-top:-4px;font-size:.95rem}
+.mix .f-slider{margin-top:2px}
+.mix p{margin-top:8px}.mix code{font-size:1.02rem}.mix code b{color:var(--k-t)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:2px 26px;margin-top:10px}
+.says{font-weight:700;margin-right:auto;font-variant-numeric:tabular-nums;min-width:min(100%,27em)}
+.plain{min-height:40px;padding:0;border:0;background:none;color:var(--ink);font:400 1rem var(--sans);text-decoration:underline;text-decoration-color:var(--k);text-decoration-thickness:2px;text-underline-offset:.2em;cursor:pointer}
+.plain:hover{text-decoration-thickness:3px}
+#views figcaption{margin-top:6px}
+.more{margin-top:8px}.more .f-tablebox{margin-top:6px}
+.f-page summary{display:inline-flex;align-items:center;min-height:40px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--k);text-decoration-thickness:2px;text-underline-offset:.2em}
+@media(max-width:820px){
+  .views{grid-template-columns:minmax(0,1fr)}
+  .plane canvas{aspect-ratio:1.5}.foot{order:1}.mix{order:2;padding:10px 0 6px}.side{order:3}
+  .side canvas{position:static;height:150px}:is(.side,.foot)>p{position:static;margin-top:8px}.plane{display:flex;flex-direction:column}.plane>p{order:-1;position:static;padding:0 0 8px;background:none}.foot canvas{height:140px}
+}
+
+/* ---- text pieces, as on the sister sites */
+.under{margin-top:22px!important}
+.steps{padding-left:1.3em;margin-top:16px!important;display:grid;gap:12px;max-width:38em}
+.steps li{padding-left:.35em}.steps li::marker{font-weight:700}
+section .f-note{margin-top:20px}
+.loss{margin-top:8px}.loss td:nth-child(2){white-space:nowrap}
+.wide{grid-column:1/-1}.wide .f-table{margin-top:6px}.out th:nth-child(1){width:12rem}.out th:nth-child(2){width:16rem}
+.stack{display:grid;gap:14px;align-content:start;min-width:0}
+.copy{position:relative;min-width:0}
+.copy .f-code{margin:0;padding-right:92px}
+.copy .f-code i{color:var(--soft);font-style:normal}.copy .f-code b{font-weight:400}
+.is-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.copy-it{position:absolute;right:8px;top:8px;min-height:40px;padding:0 14px;border:0;border-radius:6px;background:var(--plate);color:var(--ink);font:700 .95rem var(--sans);cursor:pointer}
+.copy-it:hover{background:var(--line)}
+.hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sets{margin-top:20px}.sets th{padding-top:20px;font-size:1.1rem}.sets tbody:first-of-type th{padding-top:0}
+.sets td:first-child{width:8.4rem}.sets td:nth-child(2){width:6.8rem;white-space:nowrap}
+.recipes{margin-top:18px;gap:28px clamp(24px,4vw,56px)}.recipes .copy{margin-top:10px}
+.help{margin-top:34px}.help h3+p{margin-top:6px}.help p+h3{margin-top:20px}
+.facts{margin-top:8px!important}.facts>div{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:4px 18px;padding:9px 0;border-top:1px solid var(--line);line-height:1.4}.facts dt{font-weight:700}.facts dd{margin:0}
+.cite{margin-top:12px!important;max-width:36em}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px;margin:12px 0!important}.links a{display:inline-flex;align-items:center;min-height:40px}
+.after{margin-top:18px!important}.after+p{margin-top:6px}
+#citation p{max-width:38em}#citation h3+.copy{margin-top:10px}
+@media(max-width:640px){.facts>div{grid-template-columns:minmax(0,1fr)}.facts dt a{display:inline-flex;align-items:center;min-height:40px}.sets .is-stack tr{align-items:baseline}.sets .is-stack th{grid-column:1/-1;border:0;padding:12px 0 0}.sets .is-stack td{width:auto!important}.sets .is-stack .is-main{color:var(--ink)}}
+
+/* the four links in the head stay in one line on a small phone */
+@media(max-width:350px){.f-nav{gap:0;margin:0 -7px;width:calc(100% + 14px)}.f-nav a{padding:0 7px}.f-nav a::after{left:7px;right:7px}}
