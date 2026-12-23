@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>CODE | Correlated latent space learning for structural differentiation modeling in single cell RNA data</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="CODE" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Correlated latent space learning for structural differentiation modeling in single cell RNA data" />
+<meta property="og:description" content="Correlated latent space learning for structural differentiation modeling in single cell RNA data" />
+<link rel="canonical" href="https://peterponyu.github.io/CODE/" />
+<meta property="og:url" content="https://peterponyu.github.io/CODE/" />
+<meta property="og:site_name" content="CODE" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="CODE" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","description":"Correlated latent space learning for structural differentiation modeling in single cell RNA data","headline":"CODE","name":"CODE","url":"https://peterponyu.github.io/CODE/"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,700&display=swap" as="style" type="text/css" crossorigin>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#157878">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="stylesheet" href="/CODE/earlier/assets/css/style.css?v=ea12032ae2243d0190555635c523bc199c62d903">
+    <link rel="icon" type="image/svg+xml" href="https://peterponyu.github.io/assets/badges/CODE.svg">
+
+  <meta name="robots" content="noindex"><script src="/assets/chain/earlier.js" defer></script></head>
+  <body>
+    <a id="skip-to-content" href="#content">Skip to the content.</a>
+
+    <header class="page-header" role="banner">
+      <h1 class="project-name">CODE</h1>
+      <h2 class="project-tagline">Correlated latent space learning for structural differentiation modeling in single cell RNA data</h2>
+      
+        <a href="https://github.com/PeterPonyu/CODE" class="btn">View on GitHub</a>
+      
+      
+    </header>
+
+    <main id="content" class="main-content" role="main">
+      <div align="center">
+  <a href="https://peterponyu.github.io/">
+    <img src="https://peterponyu.github.io/assets/badges/CODE.svg" width="64" alt="ZF Lab · CODE" />
+  </a>
+</div>
+
+<h1 id="code">CODE</h1>
+
+<div align="center">
+<p>Correlated latent space learning for structural differentiation modeling in single cell RNA data</p>
+<p>
+<a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.7%2B-blue.svg" alt="Python Version" /></a>
+<a href="https://pytorch.org/"><img src="https://img.shields.io/badge/PyTorch-1.9%2B-red.svg" alt="PyTorch" /></a>
+<a href="https://github.com/PeterPonyu/CODE/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT" /></a>
+<a href="https://doi.org/10.1016/j.compbiomed.2025.111115"><img src="https://img.shields.io/badge/DOI-10.1016%2Fj.compbiomed.2025.111115-blue" alt="DOI" /></a>
+<a href="https://pypi.org/project/scCODE/"><img src="https://img.shields.io/pypi/v/scCODE.svg" alt="PyPI" /></a>
+<a href="https://doi.org/10.5281/zenodo.24267221"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24267221.svg" alt="DOI" /></a>
+</p>
+</div>
+
+<p>A Python package for single-cell RNA sequencing (scRNA-seq) analysis using <strong>Variational Autoencoders (VAE)</strong> with optional <strong>Neural Ordinary Differential Equations (ODE)</strong> constraints for latent dynamics and developmental trajectory modeling.</p>
+
+<hr />
+
+<h2 id="key-features">Key Features</h2>
+
+<ul>
+  <li><strong>Variational Autoencoder (VAE)</strong>: Learn low-dimensional latent representations of single-cell data</li>
+  <li><strong>Neural ODE Integration</strong>: Model continuous cell state transitions and trajectories</li>
+  <li><strong>Multiple Loss Functions</strong>: Support for MSE, Negative Binomial (NB), and Zero-Inflated Negative Binomial (ZINB) losses</li>
+  <li><strong>Regularization Options</strong>: Beta-VAE, DIP-VAE, Beta-TC-VAE, and InfoVAE (MMD)</li>
+  <li><strong>Optional Contrastive Learning</strong>: MoCo-based objectives for selected workflows</li>
+  <li><strong>Trajectory Analysis Utilities</strong>: Pseudotime, latent transition, and vector-field helpers</li>
+</ul>
+
+<hr />
+
+<h2 id="installation">Installation</h2>
+
+<h3 id="prerequisites">Prerequisites</h3>
+
+<ul>
+  <li>Python 3.7 or higher</li>
+  <li>PyTorch 1.9 or higher</li>
+  <li>CUDA (optional, for GPU acceleration)</li>
+</ul>
+
+<h3 id="install-from-pypi">Install from PyPI</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pip <span class="nb">install </span>scCODE
+</code></pre></div></div>
+
+<p>The package is published on PyPI as <code class="language-plaintext highlighter-rouge">scCODE</code>; the import name is <code class="language-plaintext highlighter-rouge">CODE</code>.</p>
+
+<h3 id="install-from-source">Install from Source</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Clone the repository</span>
+git clone https://github.com/PeterPonyu/CODE.git
+<span class="nb">cd </span>CODE
+
+<span class="c"># Install the package</span>
+pip <span class="nb">install</span> <span class="nt">-e</span> <span class="nb">.</span>
+</code></pre></div></div>
+
+<h3 id="dependencies">Dependencies</h3>
+
+<p>The package automatically installs the following dependencies:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Package</th>
+      <th>Version</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">torch</code></td>
+      <td>≥1.9.0</td>
+      <td>Deep learning framework</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">numpy</code></td>
+      <td>≥1.19.0</td>
+      <td>Numerical computations</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">scipy</code></td>
+      <td>≥1.5.0</td>
+      <td>Scientific computing</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">scikit-learn</code></td>
+      <td>≥0.23.0</td>
+      <td>Machine learning utilities</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">scanpy</code></td>
+      <td>≥1.7.0</td>
+      <td>Single-cell analysis toolkit</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">anndata</code></td>
+      <td>≥0.7.0</td>
+      <td>Annotated data structures</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">torchdiffeq</code></td>
+      <td>≥0.2.0</td>
+      <td>ODE solvers for PyTorch</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">tqdm</code></td>
+      <td>≥4.50.0</td>
+      <td>Progress bars</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="quick-start">Quick Start</h2>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="nn">scanpy</span> <span class="k">as</span> <span class="n">sc</span>
+<span class="kn">from</span> <span class="nn">CODE</span> <span class="kn">import</span> <span class="n">Agent</span>
+
+<span class="c1"># Load your single-cell data
+</span><span class="n">adata</span> <span class="o">=</span> <span class="n">sc</span><span class="p">.</span><span class="n">read_h5ad</span><span class="p">(</span><span class="s">"your_data.h5ad"</span><span class="p">)</span>
+
+<span class="c1"># Initialize the agent
+</span><span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span>
+    <span class="n">adata</span><span class="o">=</span><span class="n">adata</span><span class="p">,</span>
+    <span class="n">layer</span><span class="o">=</span><span class="s">"counts"</span><span class="p">,</span>      <span class="c1"># Data layer to use
+</span>    <span class="n">latent_dim</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>       <span class="c1"># Latent space dimension
+</span>    <span class="n">hidden_dim</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>      <span class="c1"># Hidden layer dimension
+</span>    <span class="n">use_ode</span><span class="o">=</span><span class="bp">True</span><span class="p">,</span>        <span class="c1"># Enable ODE modeling
+</span>    <span class="n">loss_mode</span><span class="o">=</span><span class="s">"nb"</span><span class="p">,</span>      <span class="c1"># Loss function: "mse", "nb", or "zinb"
+</span><span class="p">)</span>
+
+<span class="c1"># Train the model
+</span><span class="n">agent</span><span class="p">.</span><span class="n">fit</span><span class="p">(</span><span class="n">epochs</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+
+<span class="c1"># Extract results
+</span><span class="n">latent</span> <span class="o">=</span> <span class="n">agent</span><span class="p">.</span><span class="n">get_latent</span><span class="p">()</span>              <span class="c1"># Latent representations
+</span><span class="n">pseudotime</span> <span class="o">=</span> <span class="n">agent</span><span class="p">.</span><span class="n">get_time</span><span class="p">()</span>            <span class="c1"># Pseudotime (requires use_ode=True)
+</span><span class="n">iembed</span> <span class="o">=</span> <span class="n">agent</span><span class="p">.</span><span class="n">get_iembed</span><span class="p">()</span>              <span class="c1"># Information bottleneck embedding
+</span>
+<span class="c1"># Save to AnnData
+</span><span class="n">adata</span><span class="p">.</span><span class="n">obsm</span><span class="p">[</span><span class="s">"X_code"</span><span class="p">]</span> <span class="o">=</span> <span class="n">latent</span>
+<span class="n">adata</span><span class="p">.</span><span class="n">obs</span><span class="p">[</span><span class="s">"pseudotime"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pseudotime</span>
+<span class="n">adata</span><span class="p">.</span><span class="n">obsm</span><span class="p">[</span><span class="s">"X_iembed"</span><span class="p">]</span> <span class="o">=</span> <span class="n">iembed</span>
+</code></pre></div></div>
+
+<p>For more examples, see the <a href="https://github.com/PeterPonyu/CODE/tree/main/examples">examples</a> directory.</p>
+
+<hr />
+
+<h2 id="usage-examples">Usage Examples</h2>
+
+<h3 id="example-1-basic-vae-analysis">Example 1: Basic VAE Analysis</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="nn">CODE</span> <span class="kn">import</span> <span class="n">Agent</span>
+<span class="kn">import</span> <span class="nn">scanpy</span> <span class="k">as</span> <span class="n">sc</span>
+
+<span class="c1"># Load and preprocess data
+</span><span class="n">adata</span> <span class="o">=</span> <span class="n">sc</span><span class="p">.</span><span class="n">read_h5ad</span><span class="p">(</span><span class="s">"data.h5ad"</span><span class="p">)</span>
+
+<span class="c1"># Create agent without ODE
+</span><span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span>
+    <span class="n">adata</span><span class="o">=</span><span class="n">adata</span><span class="p">,</span>
+    <span class="n">layer</span><span class="o">=</span><span class="s">"counts"</span><span class="p">,</span>
+    <span class="n">latent_dim</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">hidden_dim</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>
+    <span class="n">use_ode</span><span class="o">=</span><span class="bp">False</span><span class="p">,</span>       <span class="c1"># Disable ODE
+</span>    <span class="n">loss_mode</span><span class="o">=</span><span class="s">"nb"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Train and extract embeddings
+</span><span class="n">agent</span><span class="p">.</span><span class="n">fit</span><span class="p">(</span><span class="n">epochs</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
+<span class="n">latent</span> <span class="o">=</span> <span class="n">agent</span><span class="p">.</span><span class="n">get_latent</span><span class="p">()</span>
+</code></pre></div></div>
+
+<h3 id="example-2-trajectory-inference-with-ode">Example 2: Trajectory Inference with ODE</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="nn">CODE</span> <span class="kn">import</span> <span class="n">Agent</span>
+<span class="kn">import</span> <span class="nn">scanpy</span> <span class="k">as</span> <span class="n">sc</span>
+
+<span class="c1"># Load data
+</span><span class="n">adata</span> <span class="o">=</span> <span class="n">sc</span><span class="p">.</span><span class="n">read_h5ad</span><span class="p">(</span><span class="s">"data.h5ad"</span><span class="p">)</span>
+
+<span class="c1"># Create agent with ODE for trajectory modeling
+</span><span class="n">agent</span> <span class="o">=</span> <span class="n">Agent</span><span class="p">(</span>
+    <span class="n">adata</span><span class="o">=</span><span class="n">adata</span><span class="p">,</span>
+    <span class="n">layer</span><span class="o">=</span><span class="s">"counts"</span><span class="p">,</span>
+    <span class="n">latent_dim</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">use_ode</span><span class="o">=</span><span class="bp">True</span><span class="p">,</span>        <span class="c1"># Enable ODE
+</span>    <span class="n">ode_reg</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>         <span class="c1"># ODE regularization weight
+</span>    <span class="n">vae_reg</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>         <span class="c1"># VAE regularization weight
+</span><span class="p">)</span>
+
+<span class="c1"># Train
+</span><span class="n">agent</span><span class="p">.</span><span class="n">fit</span><span class="p">(</span><span class="n">epochs</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+
+<span class="c1"># Get pseudotime and latent representation
+</span><span class="n">pseudotime</span> <span class="o">=</span> <span class="n">agent</span><span class="p">.</span><span class="n">get_time</span><span class="p">()</span>
+<span class="n">latent</span> <span class="o">=</span> <span class="n">agent</span><span class="p">.</span><span class="n">get_latent</span><span class="p">()</span>
+
+<span class="n">adata</span><span class="p">.</span><span class="n">obs</span><span class="p">[</span><span class="s">"pseudotime"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pseudotime</span>
+<span class="n">adata</span><span class="p">.</span><span class="n">obsm</span><span class="p">[</span><span class="s">"X_code"</span><span class="p">]</span> <span class="o">=</span> <span class="n">latent</span>
+</code></pre></div></div>
+
+<h3 id="example-3-velocity-field-computation">Example 3: Velocity Field Computation</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># After training with use_ode=True
+</span><span class="kn">import</span> <span class="nn">scanpy</span> <span class="k">as</span> <span class="n">sc</span>
+
+<span class="c1"># Compute velocity field
+</span><span class="n">E_grid</span><span class="p">,</span> <span class="n">V_grid</span> <span class="o">=</span> <span class="n">agent</span><span class="p">.</span><span class="n">get_vfres</span><span class="p">(</span>
+    <span class="n">adata</span><span class="o">=</span><span class="n">adata</span><span class="p">,</span>
+    <span class="n">zs_key</span><span class="o">=</span><span class="s">"X_code"</span><span class="p">,</span>         <span class="c1"># Latent embedding key
+</span>    <span class="n">E_key</span><span class="o">=</span><span class="s">"X_umap"</span><span class="p">,</span>          <span class="c1"># 2D embedding for visualization
+</span>    <span class="n">vf_key</span><span class="o">=</span><span class="s">"X_vf"</span><span class="p">,</span>           <span class="c1"># Output velocity field key
+</span>    <span class="n">stream</span><span class="o">=</span><span class="bp">True</span><span class="p">,</span>             <span class="c1"># Use streamplot format
+</span>    <span class="n">density</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>             <span class="c1"># Grid density
+</span><span class="p">)</span>
+
+<span class="c1"># Visualize
+</span><span class="n">sc</span><span class="p">.</span><span class="n">pl</span><span class="p">.</span><span class="n">embedding</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s">"umap"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s">"pseudotime"</span><span class="p">)</span>
+</code></pre></div></div>
+
+<h3 id="example-4-data-imputation">Example 4: Data Imputation</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Get imputed data
+</span><span class="n">imputed_data</span> <span class="o">=</span> <span class="n">agent</span><span class="p">.</span><span class="n">get_impute</span><span class="p">(</span>
+    <span class="n">top_k</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>        <span class="c1"># Number of neighbors
+</span>    <span class="n">alpha</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span>       <span class="c1"># Blending weight (0=original, 1=imputed)
+</span>    <span class="n">steps</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>         <span class="c1"># Multi-step imputation
+</span>    <span class="n">decay</span><span class="o">=</span><span class="mf">0.99</span><span class="p">,</span>      <span class="c1"># Decay factor
+</span><span class="p">)</span>
+
+<span class="n">adata</span><span class="p">.</span><span class="n">layers</span><span class="p">[</span><span class="s">"imputed"</span><span class="p">]</span> <span class="o">=</span> <span class="n">imputed_data</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="api-reference">API Reference</h2>
+
+<h3 id="agent-class">Agent Class</h3>
+
+<p>The main interface for training and inference.</p>
+
+<h4 id="parameters">Parameters</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Type</th>
+      <th>Default</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">adata</code></td>
+      <td>AnnData</td>
+      <td><em>required</em></td>
+      <td>Annotated data object containing single-cell data</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">layer</code></td>
+      <td>str</td>
+      <td><code class="language-plaintext highlighter-rouge">"counts"</code></td>
+      <td>Layer name in adata.layers to use</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">percent</code></td>
+      <td>float</td>
+      <td><code class="language-plaintext highlighter-rouge">0.01</code></td>
+      <td>Percentage of data to use per batch</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">latent_dim</code></td>
+      <td>int</td>
+      <td><code class="language-plaintext highlighter-rouge">10</code></td>
+      <td>Dimension of latent space</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">hidden_dim</code></td>
+      <td>int</td>
+      <td><code class="language-plaintext highlighter-rouge">128</code></td>
+      <td>Dimension of hidden layers</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">i_dim</code></td>
+      <td>int</td>
+      <td><code class="language-plaintext highlighter-rouge">2</code></td>
+      <td>Dimension of information bottleneck</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">use_ode</code></td>
+      <td>bool</td>
+      <td><code class="language-plaintext highlighter-rouge">False</code></td>
+      <td>Whether to use ODE modeling</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">use_moco</code></td>
+      <td>bool</td>
+      <td><code class="language-plaintext highlighter-rouge">False</code></td>
+      <td>Whether to use Momentum Contrast</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">loss_mode</code></td>
+      <td>str</td>
+      <td><code class="language-plaintext highlighter-rouge">"nb"</code></td>
+      <td>Loss function type: <code class="language-plaintext highlighter-rouge">"mse"</code>, <code class="language-plaintext highlighter-rouge">"nb"</code>, or <code class="language-plaintext highlighter-rouge">"zinb"</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">recon</code></td>
+      <td>float</td>
+      <td><code class="language-plaintext highlighter-rouge">1.0</code></td>
+      <td>Reconstruction loss weight</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">irecon</code></td>
+      <td>float</td>
+      <td><code class="language-plaintext highlighter-rouge">0.0</code></td>
+      <td>Information bottleneck reconstruction weight</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">beta</code></td>
+      <td>float</td>
+      <td><code class="language-plaintext highlighter-rouge">1.0</code></td>
+      <td>KL divergence weight (Beta-VAE)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">dip</code></td>
+      <td>float</td>
+      <td><code class="language-plaintext highlighter-rouge">0.0</code></td>
+      <td>DIP-VAE regularization weight</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">tc</code></td>
+      <td>float</td>
+      <td><code class="language-plaintext highlighter-rouge">0.0</code></td>
+      <td>Total correlation regularization weight (Beta-TC-VAE)</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">info</code></td>
+      <td>float</td>
+      <td><code class="language-plaintext highlighter-rouge">0.0</code></td>
+      <td>InfoVAE (MMD) regularization weight</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">vae_reg</code></td>
+      <td>float</td>
+      <td><code class="language-plaintext highlighter-rouge">0.5</code></td>
+      <td>VAE component weight when combining with ODE</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ode_reg</code></td>
+      <td>float</td>
+      <td><code class="language-plaintext highlighter-rouge">0.5</code></td>
+      <td>ODE component weight when combining with ODE</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">lr</code></td>
+      <td>float</td>
+      <td><code class="language-plaintext highlighter-rouge">1e-4</code></td>
+      <td>Learning rate</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">device</code></td>
+      <td>torch.device</td>
+      <td><em>auto</em></td>
+      <td>Computing device (auto-detects CUDA)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="methods">Methods</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Description</th>
+      <th>Returns</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">fit(epochs)</code></td>
+      <td>Train the model</td>
+      <td><code class="language-plaintext highlighter-rouge">Agent</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">get_latent()</code></td>
+      <td>Extract latent representations</td>
+      <td><code class="language-plaintext highlighter-rouge">np.ndarray</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">get_iembed()</code></td>
+      <td>Extract information bottleneck embeddings</td>
+      <td><code class="language-plaintext highlighter-rouge">np.ndarray</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">get_time()</code></td>
+      <td>Extract pseudotime (requires <code class="language-plaintext highlighter-rouge">use_ode=True</code>)</td>
+      <td><code class="language-plaintext highlighter-rouge">np.ndarray</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">get_impute(top_k, alpha, steps, decay)</code></td>
+      <td>Get imputed data</td>
+      <td><code class="language-plaintext highlighter-rouge">np.ndarray</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">get_vfres(adata, ...)</code></td>
+      <td>Compute velocity field results</td>
+      <td><code class="language-plaintext highlighter-rouge">tuple</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="advanced-features">Advanced Features</h2>
+
+<h3 id="regularization-options">Regularization Options</h3>
+
+<p>CODE supports multiple VAE regularization techniques:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Regularization</th>
+      <th>Parameter</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Beta-VAE</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">beta</code></td>
+      <td>Controls KL divergence weight for disentanglement</td>
+    </tr>
+    <tr>
+      <td><strong>DIP-VAE</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">dip</code></td>
+      <td>Encourages decorrelated latent dimensions</td>
+    </tr>
+    <tr>
+      <td><strong>Beta-TC-VAE</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">tc</code></td>
+      <td>Penalizes total correlation in latent space</td>
+    </tr>
+    <tr>
+      <td><strong>InfoVAE</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">info</code></td>
+      <td>Uses Maximum Mean Discrepancy (MMD) for regularization</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="loss-functions">Loss Functions</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Loss Function</th>
+      <th>Parameter Value</th>
+      <th>Best For</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>MSE</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">loss_mode="mse"</code></td>
+      <td>Normalized continuous data</td>
+    </tr>
+    <tr>
+      <td><strong>Negative Binomial</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">loss_mode="nb"</code></td>
+      <td>Count data (recommended)</td>
+    </tr>
+    <tr>
+      <td><strong>Zero-Inflated NB</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">loss_mode="zinb"</code></td>
+      <td>Sparse count data with excess zeros</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="citation">Citation</h2>
+
+<p>If you use CODE in your research, please cite our paper:</p>
+
+<div class="language-bibtex highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">@article</span><span class="p">{</span><span class="nl">FU2025111115</span><span class="p">,</span>
+  <span class="na">title</span> <span class="p">=</span> <span class="s">{Correlated latent space learning for structural differentiation modeling in single cell RNA data}</span><span class="p">,</span>
+  <span class="na">journal</span> <span class="p">=</span> <span class="s">{Computers in Biology and Medicine}</span><span class="p">,</span>
+  <span class="na">volume</span> <span class="p">=</span> <span class="s">{198}</span><span class="p">,</span>
+  <span class="na">pages</span> <span class="p">=</span> <span class="s">{111115}</span><span class="p">,</span>
+  <span class="na">year</span> <span class="p">=</span> <span class="s">{2025}</span><span class="p">,</span>
+  <span class="na">issn</span> <span class="p">=</span> <span class="s">{0010-4825}</span><span class="p">,</span>
+  <span class="na">doi</span> <span class="p">=</span> <span class="s">{10.1016/j.compbiomed.2025.111115}</span><span class="p">,</span>
+  <span class="na">url</span> <span class="p">=</span> <span class="s">{https://www.sciencedirect.com/science/article/pii/S0010482525014684}</span><span class="p">,</span>
+  <span class="na">author</span> <span class="p">=</span> <span class="s">{Zeyu Fu and Chunlin Chen}</span><span class="p">,</span>
+  <span class="na">keywords</span> <span class="p">=</span> <span class="s">{Single-cell RNA sequencing, Cellular differentiation modeling, Variational autoencoder, Ordinary differential equations, Correlated latent space learning, Continuous trajectory modeling, Manifold learning}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="contributing">Contributing</h2>
+
+<p>Contributions are welcome. Please see <a href="https://github.com/PeterPonyu/CODE/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> for guidelines on:</p>
+
+<ul>
+  <li>Reporting bugs</li>
+  <li>Suggesting features</li>
+  <li>Submitting pull requests</li>
+  <li>Setting up your development environment</li>
+</ul>
+
+<hr />
+
+<h2 id="license">License</h2>
+
+<p>This project is licensed under the MIT License. See the <a href="https://github.com/PeterPonyu/CODE/blob/main/LICENSE">LICENSE</a> file for details.</p>
+
+<hr />
+
+<h2 id="contact">Contact</h2>
+
+<ul>
+  <li><strong>Issues</strong>: Report bugs or request features via <a href="https://github.com/PeterPonyu/CODE/issues">GitHub Issues</a></li>
+  <li><strong>Repository</strong>: <a href="https://github.com/PeterPonyu/CODE">https://github.com/PeterPonyu/CODE</a></li>
+</ul>
+
+<hr />
+
+<h2 id="acknowledgments">Acknowledgments</h2>
+
+<p>This project uses the following open-source libraries:</p>
+
+<ul>
+  <li><a href="https://pytorch.org/">PyTorch</a> - Deep learning framework</li>
+  <li><a href="https://scanpy.readthedocs.io/">Scanpy</a> - Single-cell analysis toolkit</li>
+  <li><a href="https://github.com/rtqichen/torchdiffeq">torchdiffeq</a> - Neural ODE implementation</li>
+</ul>
+
+
+      <footer class="site-footer">
+        
+          <span class="site-footer-owner"><a href="https://github.com/PeterPonyu/CODE">CODE</a> is maintained by <a href="https://github.com/PeterPonyu">PeterPonyu</a>.</span>
+        
+        <span class="site-footer-credits">This page was generated by <a href="https://pages.github.com">GitHub Pages</a>.</span>
+      </footer>
+    </main>
+  <script src="/assets/chain/chain.js" defer></script></body>
+</html>
