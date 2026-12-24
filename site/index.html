@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CODE: a path through differentiating cells</title>
+<title>CODE: continuous differentiation paths in single-cell data</title>
 <script src="assets/theme.js"></script>
-<meta name="description" content="CODE, a Python package for single-cell RNA data: a variational autoencoder with a neural differential equation. Every cell gets a place, a time and a path.">
+<meta name="description" content="CODE, a Python package for single-cell RNA data: a variational autoencoder with a neural ODE that returns latent coordinates, pseudotime and a continuous path.">
 <link rel="canonical" href="https://peterponyu.github.io/CODE/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1116" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CODE">
-<meta property="og:title" content="CODE: a path through differentiating cells">
-<meta property="og:description" content="A Python package for single-cell RNA data: a variational autoencoder with a neural differential equation. Every cell gets a place, a time and a path.">
+<meta property="og:title" content="CODE: continuous differentiation paths in single-cell data">
+<meta property="og:description" content="A variational autoencoder with a neural ODE for single-cell RNA data. It returns latent coordinates, pseudotime and a continuous path.">
 <meta property="og:url" content="https://peterponyu.github.io/CODE/">
 <meta property="og:image" content="https://peterponyu.github.io/CODE/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Made-up cells along a bending path, coloured by time, in a field of short strokes that show where the path leads">
+<meta property="og:image:alt" content="Simulated cells along a continuous path, coloured by pseudotime, on the velocity field">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,63 +35,55 @@
 <main id="main" data-kind="code">
 
 <div class="f-wrap">
-<div class="f-head-block"><h1>A path through differentiating cells</h1>
-<p class="f-lead">CODE is a variational autoencoder for single-cell RNA data. It gives every cell a place and a time, and a neural differential equation draws one continuous path through them.</p></div>
+<div class="f-head-block"><h1>Continuous differentiation paths in single-cell data</h1>
+<p class="f-lead">CODE is a variational autoencoder with a neural ordinary differential equation for single-cell RNA data. It returns latent coordinates, pseudotime and one continuous path through the cells.</p></div>
 <figure class="f-stage" id="views">
 <div class="views">
-<div class="plane"><canvas role="img" aria-label="Made-up cells in the plane of two latent numbers. A path starts at the earliest cell and bends through all of them; short strokes show where the current leads."></canvas><p>Both latent numbers</p></div>
-<div class="side"><canvas role="img" aria-label="The second latent number of the same cells against time, with the path as a line through them."></canvas><p>Second latent number</p></div>
-<div class="foot"><canvas role="img" aria-label="The first latent number of the same cells against time, with the path as a line through them."></canvas><p>First latent number</p></div>
-<div class="mix"><h2><label for="share">How much path is in the result</label></h2>
+<div class="plane"><canvas role="img" aria-label="Simulated cells in the plane of two latent dimensions, with the learned path from the earliest cell and its velocity field."></canvas><p>Latent dimensions 1 and 2</p></div>
+<div class="side"><canvas role="img" aria-label="The second latent dimension of the same cells against pseudotime, with the path as a line."></canvas><p>Latent dimension 2</p></div>
+<div class="foot"><canvas role="img" aria-label="The first latent dimension of the same cells against pseudotime, with the path as a line."></canvas><p>Latent dimension 1</p></div>
+<div class="mix"><h2><label for="share">Weight of the path</label></h2>
 <input class="f-slider" id="share" type="range" min="0" max="1" step="0.05" value="0.5">
 <div class="ends" aria-hidden="true"><span>Encoder only</span><span>Path only</span></div>
 <p><code>vae_reg=<b class="vae">0.5</b>, ode_reg=<b class="ode">0.5</b></code></p></div>
 </div>
-<div class="tools"><p class="says"></p><button class="plain other" type="button">Another cell</button><button class="plain again" type="button">Learn the path again</button></div>
-<figcaption>Computed in your browser from made-up cells; not data. Every cell has two places: a small ring where the encoder puts it, and a point on the path at the cell’s time. <code>get_latent()</code> returns a mix of the two, the filled dot. Colour runs with time, from blue to red.</figcaption>
-<details class="more"><summary>How this small copy differs from the package</summary>
-<div class="f-tablebox"><table class="f-table is-stack"><thead><tr><th>Part</th><th>Here</th><th>In the package</th></tr></thead><tbody>
-<tr><td class="is-id">Latent numbers</td><td>2, so that they can be drawn</td><td><code>latent_dim</code>, 10 unless you change it</td></tr>
-<tr><td class="is-id">Encoder</td><td>Its places and times are given and stand still</td><td>A network that learns them from the counts, together with the path and the decoder</td></tr>
-<tr><td class="is-id">Equation</td><td colspan="2">The same: one hidden layer of 25 units with ELU, solved with fourth-order Runge–Kutta steps from cell to cell, starting at the earliest cell</td></tr>
-<tr><td class="is-id">Loss</td><td>The squared distance between the two places</td><td>The same distance, and the loss for the counts and the latent numbers</td></tr>
-<tr><td class="is-id">Training</td><td>600 steps with Adam, about 0.02 each, all 120 cells at once</td><td><code>epochs</code> steps with Adam, <code>lr=1e-4</code>, on 1 % of the cells each</td></tr>
-</tbody></table></div></details>
+<div class="tools"><p class="says"></p><button class="plain other" type="button">Another cell</button><button class="plain again" type="button">Retrain</button></div>
+<figcaption>Interactive example with simulated cells. Ring: encoder position. Line: learned path. Filled dot: weighted mean of encoder and path, as returned by <code>get_latent()</code>. Colour: pseudotime.</figcaption>
 <noscript><p>The drawing needs JavaScript. Everything else on this page works without it.</p></noscript>
 </figure>
 <p class="f-row under"><a class="f-btn" href="#installation">Install the package</a><a class="f-btn is-quiet" href="https://doi.org/10.1016/j.compbiomed.2025.111115">Read the article</a><a class="f-btn is-quiet" href="https://github.com/PeterPonyu/CODE">Code on GitHub</a></p>
 </div>
 
 <section class="f-section" id="key-features"><div class="f-wrap f-two is-even">
-<div><h2>What happens to a cell</h2>
+<div><h2>Method</h2>
 <ol class="steps">
-<li>The encoder reads its counts and gives it a place, the latent numbers, and a time between 0 and 1.</li>
-<li>All cells are sorted by time. A small network says for every place where a cell moves next, and how fast. This is the neural ordinary differential equation (ODE).</li>
-<li>From the place of the earliest cell the equation is solved to the time of every other cell. That gives each cell its second place, on the path.</li>
-<li>The decoder rebuilds the counts from both places, and the loss pulls the two together.</li>
+<li>The encoder maps the counts of a cell to a latent position and a time between 0 and 1.</li>
+<li>The cells are ordered by time. A small network learns the velocity at every latent position: the neural ordinary differential equation (ODE).</li>
+<li>From the earliest cell, the equation is integrated to the time of every cell, which gives each cell a second position on the path.</li>
+<li>The decoder reconstructs the counts from both positions, and the loss keeps the two close together.</li>
 </ol>
-<p class="f-note">Time and path are switched off unless you ask for them: set <code>use_ode=True</code>. Without it CODE is a variational autoencoder with the first place only.</p></div>
-<div><h3>What the loss asks for</h3>
-<div class="f-tablebox"><table class="f-table loss"><thead><tr><th>Request</th><th>Weight</th><th>Default</th></tr></thead><tbody>
-<tr><td>The counts can be rebuilt from the latent numbers</td><td><code>recon</code></td><td class="is-num">1</td></tr>
-<tr><td>The two places of a cell lie close together</td><td>fixed</td><td class="is-num">1</td></tr>
-<tr><td>The latent numbers stay near a standard normal distribution</td><td><code>beta</code></td><td class="is-num">1</td></tr>
-<tr><td>The counts can also be rebuilt through a layer of two numbers</td><td><code>irecon</code></td><td class="is-num">0</td></tr>
-<tr><td>The latent numbers are independent of each other</td><td><code>dip</code>, <code>tc</code></td><td class="is-num">0</td></tr>
-<tr><td>Their distribution matches the normal one as a whole</td><td><code>info</code></td><td class="is-num">0</td></tr>
-<tr><td>Two disturbed copies of a cell stay together (<code>use_moco=True</code>)</td><td><code>moco_weight</code></td><td class="is-num">1</td></tr>
+<p class="f-note">Set <code>use_ode=True</code> for pseudotime and path.</p></div>
+<div><h3>Loss</h3>
+<div class="f-tablebox"><table class="f-table loss"><thead><tr><th>Term</th><th>Weight</th><th>Default</th></tr></thead><tbody>
+<tr><td>Reconstruction of the counts from the latent space</td><td><code>recon</code></td><td class="is-num">1</td></tr>
+<tr><td>Distance between encoder position and path</td><td>fixed</td><td class="is-num">1</td></tr>
+<tr><td>Kullback–Leibler divergence from a standard normal distribution</td><td><code>beta</code></td><td class="is-num">1</td></tr>
+<tr><td>Reconstruction of the counts through the bottleneck</td><td><code>irecon</code></td><td class="is-num">0</td></tr>
+<tr><td>Independence of the latent dimensions</td><td><code>dip</code>, <code>tc</code></td><td class="is-num">0</td></tr>
+<tr><td>Maximum mean discrepancy from a normal distribution</td><td><code>info</code></td><td class="is-num">0</td></tr>
+<tr><td>Momentum contrast between two augmented copies (<code>use_moco=True</code>)</td><td><code>moco_weight</code></td><td class="is-num">1</td></tr>
 </tbody></table></div></div>
 </div></section>
 
 <section class="f-section" id="installation"><div class="f-wrap f-two">
-<div class="stack"><h2>Install and first run</h2>
-<p id="prerequisites">For Python 3.7 or newer with PyTorch 1.9 or newer. A graphics card is used if there is one.</p>
+<div class="stack"><h2>Installation and use</h2>
+<p id="prerequisites">Python 3.7 and PyTorch 1.9 or newer. A GPU is used if available.</p>
 <div class="copy" id="install-from-pypi"><pre class="f-code" tabindex="0" aria-label="Install from PyPI">pip install scCODE</pre><button class="copy-it" type="button">Copy</button></div>
-<p>The package is called <code>scCODE</code>, the import <code>CODE</code>. From the source:</p>
+<p>Package name <code>scCODE</code>, import name <code>CODE</code>. From source:</p>
 <div class="copy" id="install-from-source"><pre class="f-code is-wrap" tabindex="0" aria-label="Install from the source">git clone https://github.com/PeterPonyu/CODE.git
 cd CODE
 pip install -e .</pre><button class="copy-it" type="button">Copy</button></div>
-<p>Your data: an AnnData file (<code>.h5ad</code>) with the raw counts in a layer. CODE takes the logarithm itself.</p></div>
+<p>Input: an AnnData file (<code>.h5ad</code>) with raw counts in a layer.</p></div>
 <div class="copy" id="quick-start"><pre class="f-code" tabindex="0" aria-label="First run in Python">import scanpy as sc
 from CODE import Agent
 
@@ -100,84 +92,84 @@ adata = sc.read_h5ad("your_data.h5ad")
 agent = Agent(
     adata=adata,
     layer="counts",      <i># the layer with the raw counts</i>
-    latent_dim=10,       <i># how many latent numbers per cell</i>
+    latent_dim=10,       <i># latent dimensions</i>
     hidden_dim=128,      <i># width of the hidden layers</i>
-    use_ode=True,        <i># time and path, off by default</i>
+    use_ode=True,        <i># pseudotime and path</i>
     loss_mode="nb",      <i># negative binomial, for counts</i>
 )
 agent.fit(epochs=1000)
 
 adata.obsm["X_code"] = agent.get_latent()
 adata.obs["pseudotime"] = agent.get_time()</pre><button class="copy-it" type="button">Copy</button></div>
-<div class="wide" id="methods"><h3>What comes out</h3>
-<div class="f-tablebox"><table class="f-table is-stack out"><thead><tr><th>Call</th><th>Shape</th><th>What it is</th></tr></thead><tbody>
-<tr><td class="is-id"><code>get_latent()</code></td><td><code>(n_cells, latent_dim)</code></td><td class="is-main">The latent numbers: encoder and path mixed by <code>vae_reg</code> and <code>ode_reg</code>. For neighbours, clusters and UMAP.</td></tr>
-<tr><td class="is-id"><code>get_time()</code></td><td><code>(n_cells,)</code></td><td class="is-main">The time of every cell, between 0 and 1 (pseudotime). Needs <code>use_ode=True</code>.</td></tr>
-<tr><td class="is-id"><code>get_iembed()</code></td><td><code>(n_cells, i_dim)</code></td><td class="is-main">The narrow layer (information bottleneck), two numbers unless you change <code>i_dim</code>. It is trained only if you set <code>irecon</code> above 0.</td></tr>
-<tr><td class="is-id"><code>get_impute()</code></td><td><code>(n_cells, n_genes)</code></td><td class="is-main">Counts filled in from neighbouring cells in the direction of the path, on the log scale. Needs <code>use_ode=True</code>.</td></tr>
-<tr><td class="is-id"><code>get_vfres()</code></td><td><code>E_grid, V_grid</code></td><td class="is-main">The direction of the path on a grid over your UMAP, ready for a stream plot. Needs <code>use_ode=True</code>.</td></tr>
-<tr><td class="is-id"><code>loss</code>, <code>score</code></td><td>8 and 6 numbers per step</td><td class="is-main">The parts of the loss, and six scores of the current batch: ARI, NMI, silhouette width, Calinski-Harabasz, Davies-Bouldin and the correlation between the latent numbers.</td></tr>
+<div class="wide" id="methods"><h3>Outputs</h3>
+<div class="f-tablebox"><table class="f-table is-stack out"><thead><tr><th>Call</th><th>Shape</th><th>Description</th></tr></thead><tbody>
+<tr><td class="is-id"><code>get_latent()</code></td><td><code>(n_cells, latent_dim)</code></td><td class="is-main">Latent coordinates: the mean of encoder and path weighted by <code>vae_reg</code> and <code>ode_reg</code>. For neighbours, clusters and UMAP.</td></tr>
+<tr><td class="is-id"><code>get_time()</code></td><td><code>(n_cells,)</code></td><td class="is-main">Pseudotime of every cell, between 0 and 1. Needs <code>use_ode=True</code>.</td></tr>
+<tr><td class="is-id"><code>get_iembed()</code></td><td><code>(n_cells, i_dim)</code></td><td class="is-main">Coordinates of the information bottleneck, trained when <code>irecon</code> is above 0.</td></tr>
+<tr><td class="is-id"><code>get_impute()</code></td><td><code>(n_cells, n_genes)</code></td><td class="is-main">Counts imputed from neighbouring cells along the path, on the log scale. Needs <code>use_ode=True</code>.</td></tr>
+<tr><td class="is-id"><code>get_vfres()</code></td><td><code>E_grid, V_grid</code></td><td class="is-main">Velocity field on a grid over the UMAP, for a stream plot. Needs <code>use_ode=True</code>.</td></tr>
+<tr><td class="is-id"><code>loss</code>, <code>score</code></td><td>8 and 6 values per step</td><td class="is-main">Loss terms, and six scores of the current batch: ARI, NMI, silhouette width, Calinski–Harabasz, Davies–Bouldin and latent correlation.</td></tr>
 </tbody></table></div></div>
 </div></section>
 
 <section class="f-section" id="api-reference"><div class="f-wrap">
 <h2 id="agent-class">Settings of <code>Agent</code></h2>
-<p>Name, default value and meaning.</p>
+<p>Name, default value and description.</p>
 <div class="f-two is-even sets" id="parameters">
-<div class="f-tablebox"><table class="f-table is-stack"><caption class="hidden">Settings for data, size, path and training</caption><thead class="hidden"><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+<div class="f-tablebox"><table class="f-table is-stack"><caption class="hidden">Settings for data, size, path and training</caption><thead class="hidden"><tr><th>Setting</th><th>Default</th><th>Description</th></tr></thead>
 <tbody><tr><th colspan="3" scope="colgroup">Data and training</th></tr>
-<tr><td class="is-id"><code>adata</code></td><td>required</td><td class="is-main">Your cells, an AnnData object</td></tr>
-<tr><td class="is-id"><code>layer</code></td><td><code>"counts"</code></td><td class="is-main">The layer with the raw counts</td></tr>
+<tr><td class="is-id"><code>adata</code></td><td>required</td><td class="is-main">AnnData object</td></tr>
+<tr><td class="is-id"><code>layer</code></td><td><code>"counts"</code></td><td class="is-main">Layer with the raw counts</td></tr>
 <tr><td class="is-id"><code>percent</code></td><td><code>0.01</code></td><td class="is-main">Share of the cells in one batch. One epoch is one batch.</td></tr>
 <tr><td class="is-id"><code>lr</code></td><td><code>1e-4</code></td><td class="is-main">Learning rate</td></tr>
-<tr><td class="is-id"><code>device</code></td><td>automatic</td><td class="is-main">The graphics card if there is one, otherwise the processor</td></tr></tbody>
+<tr><td class="is-id"><code>device</code></td><td>automatic</td><td class="is-main">GPU if available, otherwise CPU</td></tr></tbody>
 <tbody><tr><th colspan="3" scope="colgroup">Size</th></tr>
-<tr><td class="is-id"><code>latent_dim</code></td><td><code>10</code></td><td class="is-main">Latent numbers per cell</td></tr>
+<tr><td class="is-id"><code>latent_dim</code></td><td><code>10</code></td><td class="is-main">Latent dimensions</td></tr>
 <tr><td class="is-id"><code>hidden_dim</code></td><td><code>128</code></td><td class="is-main">Width of the hidden layers</td></tr>
-<tr><td class="is-id"><code>i_dim</code></td><td><code>2</code></td><td class="is-main">Width of the narrow layer</td></tr></tbody>
+<tr><td class="is-id"><code>i_dim</code></td><td><code>2</code></td><td class="is-main">Dimensions of the bottleneck</td></tr></tbody>
 <tbody><tr><th colspan="3" scope="colgroup">Path</th></tr>
-<tr><td class="is-id"><code>use_ode</code></td><td><code>False</code></td><td class="is-main">Give every cell a time and a place on the path</td></tr>
-<tr><td class="is-id"><code>vae_reg</code></td><td><code>0.5</code></td><td class="is-main">Share of the encoder in the result</td></tr>
-<tr><td class="is-id"><code>ode_reg</code></td><td><code>0.5</code></td><td class="is-main">Share of the path in the result</td></tr></tbody></table></div>
-<div class="f-tablebox"><table class="f-table is-stack"><caption class="hidden">Settings for the loss</caption><thead class="hidden"><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+<tr><td class="is-id"><code>use_ode</code></td><td><code>False</code></td><td class="is-main">Pseudotime and path</td></tr>
+<tr><td class="is-id"><code>vae_reg</code></td><td><code>0.5</code></td><td class="is-main">Weight of the encoder position</td></tr>
+<tr><td class="is-id"><code>ode_reg</code></td><td><code>0.5</code></td><td class="is-main">Weight of the path position</td></tr></tbody></table></div>
+<div class="f-tablebox"><table class="f-table is-stack"><caption class="hidden">Settings for the loss</caption><thead class="hidden"><tr><th>Setting</th><th>Default</th><th>Description</th></tr></thead>
 <tbody id="loss-functions"><tr><th colspan="3" scope="colgroup">Counts</th></tr>
 <tr><td class="is-id"><code>loss_mode</code></td><td><code>"nb"</code></td><td class="is-main"><code>"nb"</code>, negative binomial, for counts (recommended)<br><code>"zinb"</code>, zero-inflated, for sparse counts with excess zeros<br><code>"mse"</code>, squared error, for normalized continuous data</td></tr>
-<tr><td class="is-id"><code>recon</code></td><td><code>1.0</code></td><td class="is-main">Weight for rebuilding the counts</td></tr>
-<tr><td class="is-id"><code>irecon</code></td><td><code>0.0</code></td><td class="is-main">Weight for rebuilding them through the narrow layer</td></tr></tbody>
-<tbody id="regularization-options"><tr><th colspan="3" scope="colgroup" id="advanced-features">Distribution of the latent numbers</th></tr>
+<tr><td class="is-id"><code>recon</code></td><td><code>1.0</code></td><td class="is-main">Weight of the count reconstruction</td></tr>
+<tr><td class="is-id"><code>irecon</code></td><td><code>0.0</code></td><td class="is-main">Weight of the reconstruction through the bottleneck</td></tr></tbody>
+<tbody id="regularization-options"><tr><th colspan="3" scope="colgroup" id="advanced-features">Latent distribution</th></tr>
 <tr><td class="is-id"><code>beta</code></td><td><code>1.0</code></td><td class="is-main">β-VAE: weight of the Kullback–Leibler divergence</td></tr>
-<tr><td class="is-id"><code>dip</code></td><td><code>0.0</code></td><td class="is-main">DIP-VAE: makes the latent numbers uncorrelated</td></tr>
-<tr><td class="is-id"><code>tc</code></td><td><code>0.0</code></td><td class="is-main">β-TC-VAE: lowers their total correlation</td></tr>
+<tr><td class="is-id"><code>dip</code></td><td><code>0.0</code></td><td class="is-main">DIP-VAE: decorrelates the latent dimensions</td></tr>
+<tr><td class="is-id"><code>tc</code></td><td><code>0.0</code></td><td class="is-main">β-TC-VAE: lowers the total correlation</td></tr>
 <tr><td class="is-id"><code>info</code></td><td><code>0.0</code></td><td class="is-main">InfoVAE: maximum mean discrepancy (MMD)</td></tr></tbody>
 <tbody><tr><th colspan="3" scope="colgroup">Contrastive learning</th></tr>
-<tr><td class="is-id"><code>use_moco</code></td><td><code>False</code></td><td class="is-main">Momentum contrast (MoCo) between two copies of a cell</td></tr>
-<tr><td class="is-id"><code>moco_weight</code></td><td><code>1</code></td><td class="is-main">Its weight</td></tr></tbody></table></div>
+<tr><td class="is-id"><code>use_moco</code></td><td><code>False</code></td><td class="is-main">Momentum contrast (MoCo) between two augmented copies of a cell</td></tr>
+<tr><td class="is-id"><code>moco_weight</code></td><td><code>1</code></td><td class="is-main">Weight of the contrastive loss</td></tr></tbody></table></div>
 </div></div></section>
 
 <section class="f-section" id="usage-examples"><div class="f-wrap">
 <h2 id="examples">Examples</h2>
 <div class="f-two is-even recipes">
-<div id="example-3-velocity-field-computation"><h3>Show the current on a UMAP</h3>
+<div id="example-3-velocity-field-computation"><h3>Velocity field on a UMAP</h3>
 <div class="copy"><pre class="f-code" tabindex="0" aria-label="Velocity field in Python">sc.pp.neighbors(adata, use_rep="X_code")
 sc.tl.umap(adata)
 
 E_grid, V_grid = agent.get_vfres(
     adata=adata,
-    zs_key="X_code",   <i># the latent numbers</i>
+    zs_key="X_code",   <i># latent coordinates</i>
     E_key="X_umap",    <i># the two-dimensional view</i>
     stream=True,       <i># for matplotlib’s streamplot</i>
-    density=1.0,       <i># how fine the grid is</i>
+    density=1.0,       <i># grid density</i>
 )
 ax = sc.pl.umap(adata, color="pseudotime", show=False)
 ax.streamplot(*E_grid, *V_grid, color="black")</pre><button class="copy-it" type="button">Copy</button></div></div>
-<div id="example-4-data-imputation"><h3>Fill in missing counts</h3>
+<div id="example-4-data-imputation"><h3>Imputation</h3>
 <div class="copy"><pre class="f-code" tabindex="0" aria-label="Imputation in Python">adata.layers["imputed"] = agent.get_impute(
-    top_k=30,          <i># neighbours that count</i>
+    top_k=30,          <i># neighbours</i>
     alpha=0.9,         <i># 0 as measured, 1 all from neighbours</i>
-    steps=3,           <i># how often values are passed on</i>
+    steps=3,           <i># propagation steps</i>
     decay=0.99,        <i># weight of each further step</i>
 )</pre><button class="copy-it" type="button">Copy</button></div></div>
-<div id="example-1-basic-vae-analysis"><h3>Latent numbers without a path</h3>
+<div id="example-1-basic-vae-analysis"><h3>Latent space without the ODE</h3>
 <div class="copy"><pre class="f-code" tabindex="0" aria-label="Run without the differential equation">agent = Agent(
     adata=adata,
     layer="counts",
@@ -188,40 +180,40 @@ ax.streamplot(*E_grid, *V_grid, color="black")</pre><button class="copy-it" type
 )
 agent.fit(epochs=500)
 latent = agent.get_latent()</pre><button class="copy-it" type="button">Copy</button></div></div>
-<div id="example-2-trajectory-inference-with-ode"><h3>More path, less encoder</h3>
+<div id="example-2-trajectory-inference-with-ode"><h3>Weights of encoder and path</h3>
 <div class="copy"><pre class="f-code" tabindex="0" aria-label="Run with another mix">agent = Agent(
     adata=adata,
     layer="counts",
     latent_dim=10,
     use_ode=True,
-    vae_reg=<b class="vae-too">0.3</b>,       <i># share of the encoder</i>
-    ode_reg=<b class="ode-too">0.7</b>,       <i># share of the path</i>
+    vae_reg=<b class="vae-too">0.3</b>,       <i># weight of the encoder</i>
+    ode_reg=<b class="ode-too">0.7</b>,       <i># weight of the path</i>
 )
 agent.fit(epochs=1000)
 latent = agent.get_latent()</pre><button class="copy-it" type="button">Copy</button></div></div>
 </div>
 <div class="f-two is-even help">
-<div><h3 id="available-examples">Two complete scripts</h3>
-<p><a class="f-link" href="https://github.com/PeterPonyu/CODE/blob/main/examples/basic_usage.py">basic_usage.py</a> trains without a path and saves the latent numbers. <a class="f-link" href="https://github.com/PeterPonyu/CODE/blob/main/examples/trajectory_inference.py">trajectory_inference.py</a> adds time, direction and filled-in counts. Both load the PBMC3k cells that come with Scanpy.</p>
-<h3 id="data-requirements">Your own data</h3>
-<p>Copy the raw counts into a layer before you normalize: <code>adata.layers["counts"] = adata.X.copy()</code>. If that layer is missing, CODE stops and lists the layers it found.</p></div>
-<div><h3 id="tips">If it does not work well</h3>
-<dl class="facts"><div><dt>Too slow or out of memory</dt><dd>Lower <code>percent</code>, <code>hidden_dim</code> or <code>latent_dim</code>, or use a graphics card.</dd></div>
-<div><dt>Poor result</dt><dd>Train longer, with a path for 1000 epochs or more. Try another <code>loss_mode</code>, and check that the layer holds raw counts.</dd></div>
-<div><dt>An error about <code>n_clusters</code></dt><dd>A batch needs 10 cells, so the default <code>percent</code> needs 1000. With fewer cells, raise <code>percent</code>.</dd></div>
-<div><dt>Many zeros</dt><dd>Use <code>loss_mode="zinb"</code>.</dd></div></dl></div>
+<div><h3 id="available-examples">Complete scripts</h3>
+<p><a class="f-link" href="https://github.com/PeterPonyu/CODE/blob/main/examples/basic_usage.py">basic_usage.py</a>: latent space without the ODE. <a class="f-link" href="https://github.com/PeterPonyu/CODE/blob/main/examples/trajectory_inference.py">trajectory_inference.py</a>: pseudotime, velocity and imputation. Both use the PBMC3k data of Scanpy.</p>
+<h3 id="data-requirements">Input data</h3>
+<p>Copy the raw counts into a layer before normalization: <code>adata.layers["counts"] = adata.X.copy()</code>.</p></div>
+<div><h3 id="tips">Troubleshooting</h3>
+<dl class="facts"><div><dt>Speed and memory</dt><dd>Lower <code>percent</code>, <code>hidden_dim</code> or <code>latent_dim</code>, or use a GPU.</dd></div>
+<div><dt>Training</dt><dd>Use 1000 epochs or more with the ODE, and check that the layer holds raw counts.</dd></div>
+<div><dt>Small data sets</dt><dd>A batch needs at least 10 cells: raise <code>percent</code> below 1000 cells.</dd></div>
+<div><dt>Sparse counts</dt><dd>Use <code>loss_mode="zinb"</code>.</dd></div></dl></div>
 </div></div></section>
 
 <section class="f-section" id="citation"><div class="f-wrap f-two">
 <div><h2>Article</h2>
 <p class="cite"><b>Correlated latent space learning for structural differentiation modeling in single cell RNA data.</b> Zeyu Fu, Chunlin Chen. <i>Computers in Biology and Medicine</i> 198, 111115 (2025).</p>
 <p class="links"><a class="f-link" href="https://doi.org/10.1016/j.compbiomed.2025.111115">doi:10.1016/j.compbiomed.2025.111115</a><a class="f-link" href="https://www.sciencedirect.com/science/article/pii/S0010482525014684">ScienceDirect</a></p>
-<p>The article calls the model CODEVAE, for correlated ordinary differential equation variational autoencoder. It starts from a plain variational autoencoder and adds a low β, the narrow layer, the path and correlated latent numbers. It tests them with 18 metrics in 55 runs and follows cells on their way to megakaryocytes.</p>
+<p>The article describes the model as CODEVAE, correlated ordinary differential equation variational autoencoder, evaluates it with 18 metrics and applies it to megakaryocyte differentiation.</p>
 <h3 class="after">Package</h3>
 <p class="links"><a class="f-link" href="https://github.com/PeterPonyu/CODE">GitHub</a><a class="f-link" href="https://pypi.org/project/scCODE/">PyPI</a><a class="f-link" href="https://doi.org/10.5281/zenodo.24267221">Zenodo</a></p>
-<p id="contact">Found a fault or miss something? <a class="f-link" href="https://github.com/PeterPonyu/CODE/issues">Open an issue</a>. <span id="contributing">To change the code, read <a class="f-link" href="https://github.com/PeterPonyu/CODE/blob/main/CONTRIBUTING.md">how to contribute</a>.</span></p>
-<p class="after" id="license">Free to use under the <a class="f-link" href="https://github.com/PeterPonyu/CODE/blob/main/LICENSE">MIT licence</a>.</p></div>
-<div><h3>Cite it</h3>
+<p id="contact">Questions and reports: <a class="f-link" href="https://github.com/PeterPonyu/CODE/issues">issues</a>. <span id="contributing">Contributions: <a class="f-link" href="https://github.com/PeterPonyu/CODE/blob/main/CONTRIBUTING.md">guide</a>.</span></p>
+<p class="after" id="license"><a class="f-link" href="https://github.com/PeterPonyu/CODE/blob/main/LICENSE">MIT licence</a>.</p></div>
+<div><h3>Citation</h3>
 <div class="copy"><pre class="f-code is-wrap" tabindex="0" aria-label="BibTeX entry">@article{FU2025111115,
   title = {Correlated latent space learning for structural differentiation modeling in single cell RNA data},
   journal = {Computers in Biology and Medicine},
@@ -233,12 +225,12 @@ latent = agent.get_latent()</pre><button class="copy-it" type="button">Copy</but
   url = {https://www.sciencedirect.com/science/article/pii/S0010482525014684},
   author = {Zeyu Fu and Chunlin Chen}
 }</pre><button class="copy-it" type="button">Copy</button></div>
-<h3 class="after" id="dependencies">Built with</h3>
-<p id="acknowledgments"><a class="f-link" href="https://pytorch.org/">PyTorch</a> 1.9 or newer, <a class="f-link" href="https://github.com/rtqichen/torchdiffeq">torchdiffeq</a> 0.2, <a class="f-link" href="https://scanpy.readthedocs.io/">Scanpy</a> 1.7, AnnData 0.7, NumPy 1.19, SciPy 1.5, scikit-learn 0.23 and tqdm 4.50, each this version or newer. <code>pip</code> installs them.</p>
+<h3 class="after" id="dependencies">Dependencies</h3>
+<p id="acknowledgments"><a class="f-link" href="https://pytorch.org/">PyTorch</a> 1.9, <a class="f-link" href="https://github.com/rtqichen/torchdiffeq">torchdiffeq</a> 0.2, <a class="f-link" href="https://scanpy.readthedocs.io/">Scanpy</a> 1.7, AnnData 0.7, NumPy 1.19, SciPy 1.5, scikit-learn 0.23 and tqdm 4.50, or newer.</p>
 <h3 class="after">Related packages</h3>
-<dl class="facts"><div><dt><a class="f-link" href="https://peterponyu.github.io/iAODE/">iAODE</a></dt><dd>A differential equation in a variational autoencoder for ATAC data</dd></div>
-<div><dt><a class="f-link" href="https://peterponyu.github.io/MoCoO/">MoCoO</a></dt><dd>Momentum contrast and a neural differential equation for counts</dd></div>
-<div><dt><a class="f-link" href="https://peterponyu.github.io/MCCVAE/">MCCVAE</a></dt><dd>Contrastive learning that separates populations and keeps the transitions</dd></div></dl></div>
+<dl class="facts"><div><dt><a class="f-link" href="https://peterponyu.github.io/iAODE/">iAODE</a></dt><dd>Variational autoencoder with a neural ODE for ATAC and RNA data</dd></div>
+<div><dt><a class="f-link" href="https://peterponyu.github.io/MoCoO/">MoCoO</a></dt><dd>Momentum contrast and neural ODEs for single-cell counts</dd></div>
+<div><dt><a class="f-link" href="https://peterponyu.github.io/MCCVAE/">MCCVAE</a></dt><dd>Momentum contrastive autoencoder for RNA and ATAC data</dd></div></dl></div>
 </div></section>
 </main>
 <footer class="f-foot"><div class="f-wrap"><a href="https://peterponyu.github.io/">Zeyu Fu</a><a href="https://github.com/PeterPonyu/CODE">Code on GitHub</a><a href="https://doi.org/10.5281/zenodo.24267221">doi:10.5281/zenodo.24267221</a><a href="https://github.com/PeterPonyu/CODE/blob/main/LICENSE">MIT licence</a><a href="/CODE/earlier/">Earlier version of this site</a></div></footer>

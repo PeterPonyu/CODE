@@ -90,7 +90,7 @@
   };
   const say = () => {
     const i = picked, far = Math.hypot(z[2 * i] - q[2 * i], z[2 * i + 1] - q[2 * i + 1]); let sum = 0; for (let j = 0; j < N; j++) sum += Math.hypot(z[2 * j] - q[2 * j], z[2 * j + 1] - q[2 * j + 1]);
-    $('.says').textContent = playing ? `The path learns, step ${step}. Mean distance to the cells: ${(sum / N).toFixed(2)}` : `Cell at time ${t[i].toFixed(2)}: its two places are ${far.toFixed(2)} apart.`;
+    $('.says').textContent = playing ? `Training step ${step}, mean distance to the cells ${(sum / N).toFixed(2)}` : `Cell at time ${t[i].toFixed(2)}, distance to the path ${far.toFixed(2)}`;
   };
 
   // ---- learning, and the controls
